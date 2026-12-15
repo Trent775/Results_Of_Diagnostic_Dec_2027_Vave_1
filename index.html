@@ -487,9 +487,9 @@ window.PORTAL = (function() {
             throw new Error('Портал результатов ещё подключается. Если вы тестируете страницу, введите код Z-DEMO.');
         }
 
-        const url = `${RESULTS_API_URL}?token=${encodeURIComponent(token)}`;
+        const url = `${RESULTS_API_URL}?token=${encodeURIComponent(token)}&_ts=${Date.now()}`;
         try {
-            const resp = await fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store' });
+            const resp = await fetch(url, { method: 'GET', redirect: 'follow' });
             if (!resp.ok) throw new Error('HTTP ' + resp.status);
             return await resp.json();
         } catch (e) {
